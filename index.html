@@ -663,6 +663,12 @@
             fill: #6ee7b7;
         }
 
+        .map-container svg path.conquered {
+            fill: rgba(16, 185, 129, 0.3);
+            stroke: rgba(16, 185, 129, 0.5);
+            stroke-width: 0.6;
+        }
+
         .country-label-area {
             margin: 1rem 0 0.5rem;
             min-height: 3rem;
@@ -727,6 +733,654 @@
         .country-footer .hint-text {
             font-size: 0.75rem;
             color: #a0aec0;
+        }
+
+        /* ===== PROTEST POPUP ===== */
+        .protest-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .protest-overlay.active {
+            display: flex;
+        }
+
+        .protest-popup {
+            background: white;
+            border-radius: 24px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+        }
+
+        .protest-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 24px 24px 0 0;
+            background: #1a202c;
+        }
+
+        .protest-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .protest-content {
+            padding: 2rem 2.5rem 2.5rem;
+            text-align: center;
+        }
+
+        .protest-content .badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .protest-content h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .protest-content .protest-sub {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .protest-penalties {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .protest-penalty {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .protest-penalty .pp-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .protest-penalty .pp-label {
+            font-size: 0.75rem;
+            color: #ef4444;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .protest-penalty .pp-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #991b1b;
+            margin-top: 0.15rem;
+        }
+
+        .btn-protest {
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-protest:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Server room overlay */
+        .server-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .server-overlay.active {
+            display: flex;
+        }
+
+        .server-popup {
+            background: #1e293b;
+            border-radius: 24px;
+            max-width: 750px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+        }
+
+        .server-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 24px 24px 0 0;
+            background: #0f172a;
+        }
+
+        .server-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .server-content {
+            padding: 2rem 2.5rem 2.5rem;
+            text-align: center;
+            color: #e2e8f0;
+        }
+
+        .server-content .badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(234, 179, 8, 0.2);
+            color: #facc15;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .server-content h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #facc15;
+            margin-bottom: 0.5rem;
+        }
+
+        .server-content .server-sub {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .server-penalties {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .server-penalty {
+            background: rgba(234, 179, 8, 0.08);
+            border: 1px solid rgba(234, 179, 8, 0.2);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .server-penalty .sp-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .server-penalty .sp-label {
+            font-size: 0.75rem;
+            color: #facc15;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .server-penalty .sp-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-top: 0.15rem;
+        }
+
+        .btn-server {
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: #1e293b;
+            background: linear-gradient(135deg, #facc15, #eab308);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-server:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(234, 179, 8, 0.4);
+        }
+
+        /* Break request overlay */
+        .break-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1002;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .break-overlay.active {
+            display: flex;
+        }
+
+        .break-popup {
+            background: white;
+            border-radius: 24px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        .break-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .break-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .break-content {
+            padding: 1.5rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .break-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.4rem;
+        }
+
+        .break-content .break-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .break-content .break-days-badge {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: #fef3c7;
+            color: #92400e;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .break-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .btn-break-accept {
+            padding: 0.75rem 1.75rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(135deg, #10b981, #059669);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-break-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-break-decline {
+            padding: 0.75rem 1.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #64748b;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-break-decline:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        /* Recession popup */
+        .recession-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1004;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .recession-overlay.active {
+            display: flex;
+        }
+
+        .recession-popup {
+            background: #1e293b;
+            border-radius: 24px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        .recession-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .recession-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recession-content {
+            padding: 1.5rem 2rem 2rem;
+            text-align: center;
+            color: #e2e8f0;
+        }
+
+        .recession-content .recession-sub {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+
+        .recession-penalties {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            justify-content: center;
+        }
+
+        .recession-penalty {
+            background: rgba(100,116,139,0.1);
+            border: 1px solid rgba(100,116,139,0.25);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .recession-penalty .rp-icon {
+            font-size: 1.5rem;
+        }
+
+        .recession-penalty .rp-label {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .recession-penalty .rp-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-top: 0.1rem;
+        }
+
+        .btn-recession {
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: #1e293b;
+            background: linear-gradient(135deg, #94a3b8, #64748b);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-recession:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(100,116,139,0.3);
+        }
+
+        .morale-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.5); z-index:1005; justify-content:center; align-items:center; padding:1.5rem; animation:fadeIn 0.3s ease; }
+        .morale-overlay.active { display:flex; }
+        .morale-popup { background:white; border-radius:24px; max-width:600px; width:100%; box-shadow:0 25px 60px rgba(0,0,0,0.2); overflow:hidden; animation:slideUp 0.4s ease; }
+        .morale-image { width:100%; aspect-ratio:16/9; overflow:hidden; background:#f0fdf4; }
+        .morale-image img { width:100%; height:100%; object-fit:cover; }
+        .morale-content { padding:1.5rem 2rem 2rem; text-align:center; }
+        .morale-sub { font-size:0.9rem; color:#64748b; margin:0.75rem 0 1rem; line-height:1.5; }
+        .btn-morale { padding:0.85rem 2.5rem; border:none; border-radius:14px; font-size:1rem; font-weight:700; font-family:inherit; color:white; background:linear-gradient(135deg,#10b981,#059669); cursor:pointer; transition:all 0.2s; box-shadow:0 4px 14px rgba(16,185,129,0.3); }
+        .btn-morale:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(16,185,129,0.4); }
+
+        .hire-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.5); z-index:1006; justify-content:center; align-items:center; padding:1.5rem; animation:fadeIn 0.3s ease; }
+        .hire-overlay.active { display:flex; }
+        .hire-popup { background:white; border-radius:20px; max-width:500px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,0.2); overflow:hidden; }
+        .hire-popup-header { background:linear-gradient(135deg,#6366f1,#8b5cf6); padding:1rem 1.5rem; color:white; }
+        .hire-popup-header h3 { font-size:1.1rem; font-weight:700; }
+        .hire-popup-header .hire-cost { font-size:0.85rem; opacity:0.85; margin-top:0.15rem; }
+        .hire-options { display:flex; flex-direction:column; gap:0.5rem; padding:1rem; }
+        .hire-option-card { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; background:#f8fafc; border:2px solid #e2e8f0; border-radius:12px; transition:all 0.15s; }
+        .hire-option-card:hover { border-color:#6366f1; background:#f0f4ff; }
+        .hoc-name { flex:1; font-weight:600; font-size:1rem; color:#1a202c; }
+        .hoc-mult { font-weight:700; font-size:0.9rem; color:#6366f1; background:#eef2ff; padding:0.2rem 0.5rem; border-radius:6px; }
+        .btn-hire-select { padding:0.4rem 1rem; border:none; border-radius:8px; font-size:0.8rem; font-weight:700; font-family:inherit; color:white; background:linear-gradient(135deg,#6366f1,#8b5cf6); cursor:pointer; transition:all 0.2s; }
+        .btn-hire-select:hover { transform:scale(1.05); }
+        .btn-hire-cancel { width:calc(100% - 2rem); margin:0 1rem 1rem; padding:0.5rem; border:1px solid #e2e8f0; border-radius:10px; font-size:0.85rem; font-family:inherit; color:#94a3b8; background:white; cursor:pointer; }
+
+        .fail-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(220,38,38,0.5); z-index:2000; justify-content:center; align-items:center; padding:1.5rem; animation:fadeIn 0.5s ease; }
+        .fail-overlay.active { display:flex; }
+        .fail-popup { background:#1a0000; border:2px solid #dc2626; border-radius:24px; max-width:650px; width:100%; box-shadow:0 0 60px rgba(220,38,38,0.4); overflow:hidden; animation:slideUp 0.4s ease; }
+        .fail-image { width:100%; aspect-ratio:16/9; overflow:hidden; }
+        .fail-image img { width:100%; height:100%; object-fit:cover; filter: brightness(0.7) saturate(1.3); }
+        .fail-content { padding:1.5rem 2rem 2rem; text-align:center; }
+        .fail-content h2 { font-size:1.6rem; font-weight:800; color:#ef4444; margin-bottom:0.5rem; }
+        .fail-content p { color:#fca5a5; font-size:0.9rem; margin-bottom:1.25rem; line-height:1.5; }
+        .btn-fail { padding:0.85rem 2.5rem; border:none; border-radius:14px; font-size:1rem; font-weight:700; font-family:inherit; color:white; background:linear-gradient(135deg,#dc2626,#991b1b); cursor:pointer; transition:all 0.2s; }
+        .btn-fail:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(220,38,38,0.4); }
+
+        .timeout-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(99,102,241,0.5); z-index:2001; justify-content:center; align-items:center; padding:1.5rem; animation:fadeIn 0.5s ease; }
+        .timeout-overlay.active { display:flex; }
+        .timeout-popup { background:#1e1b4b; border:2px solid #818cf8; border-radius:24px; max-width:600px; width:100%; box-shadow:0 0 60px rgba(99,102,241,0.4); overflow:hidden; animation:slideUp 0.4s ease; }
+        .timeout-image { width:100%; aspect-ratio:16/9; overflow:hidden; }
+        .timeout-image img { width:100%; height:100%; object-fit:cover; filter: brightness(0.5) saturate(0.7); }
+        .timeout-content { padding:1.5rem 2rem 2rem; text-align:center; }
+        .timeout-content h2 { font-size:1.6rem; font-weight:800; color:#c7d2fe; margin-bottom:0.5rem; }
+        .timeout-content p { color:#a5b4fc; font-size:0.9rem; margin-bottom:1.25rem; line-height:1.5; }
+        .btn-timeout { padding:0.85rem 2.5rem; border:none; border-radius:14px; font-size:1rem; font-weight:700; font-family:inherit; color:white; background:linear-gradient(135deg,#6366f1,#4f46e5); cursor:pointer; transition:all 0.2s; }
+        .btn-timeout:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(99,102,241,0.4); }
+
+        /* Expansion popup */
+        .expansion-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1003;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .expansion-overlay.active {
+            display: flex;
+        }
+
+        .expansion-popup {
+            background: white;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.4s ease;
+            overflow: hidden;
+        }
+
+        .expansion-header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .expansion-header .exp-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .expansion-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .expansion-header .exp-sub {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .expansion-body {
+            padding: 1.5rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .expansion-body .exp-stats {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            justify-content: center;
+        }
+
+        .exp-stat {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1rem 1rem;
+            flex: 1;
+        }
+
+        .exp-stat .es-label {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .exp-stat .es-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-top: 0.2rem;
+        }
+
+        .exp-stat .es-value.purple { color: #7c3aed; }
+        .exp-stat .es-value.green  { color: #059669; }
+
+        .btn-expand {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-expand:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .protest-content {
+                padding: 1.5rem;
+            }
+            .protest-content h2 {
+                font-size: 1.3rem;
+            }
+            .protest-penalties {
+                flex-direction: column;
+            }
         }
 
         @media (max-width: 700px) {
@@ -834,6 +1488,63 @@
         .sound-toggle:hover {
             background: rgba(99, 102, 241, 0.12);
             transform: scale(1.1);
+        }
+
+        .protest-badge {
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #dc2626;
+            white-space: nowrap;
+            margin-left: 0.5rem;
+        }
+
+        .protest-badge.active {
+            display: inline-flex;
+        }
+
+        .server-badge {
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(234, 179, 8, 0.15);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #facc15;
+            white-space: nowrap;
+            margin-left: 0.3rem;
+        }
+
+        .server-badge.active {
+            display: inline-flex;
+        }
+
+        .recession-badge {
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(100, 116, 139, 0.15);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #94a3b8;
+            white-space: nowrap;
+            margin-left: 0.3rem;
+        }
+
+        .recession-badge.active {
+            display: inline-flex;
         }
 
         /* Game body */
@@ -1236,30 +1947,30 @@
             </div>
             <div class="tut-feature-item">
                 <span class="tf-icon">👤</span>
-                <span class="tf-text"><strong>Hire staff</strong> — grow your team &amp; revenue</span>
+                <span class="tf-text"><strong>Hire staff</strong> — pick from candidates with stat multipliers</span>
             </div>
             <div class="tut-feature-item">
                 <span class="tf-icon">📢</span>
-                <span class="tf-text"><strong>Marketing</strong> — build reputation &amp; attract clients</span>
+                <span class="tf-text"><strong>Marketing</strong> — build reputation and attract clients</span>
             </div>
             <div class="tut-feature-item">
                 <span class="tf-icon">🔧</span>
-                <span class="tf-text"><strong>Upgrades</strong> — Office, Tech &amp; Training boost income</span>
+                <span class="tf-text"><strong>Upgrades</strong> — Office, Tech &amp; Training boost your business</span>
             </div>
             <div class="tut-feature-item">
                 <span class="tf-icon">💎</span>
-                <span class="tf-text"><strong>Investors</strong> — risky but can pay off big</span>
+                <span class="tf-text"><strong>Investors</strong> — funding scales with your reputation</span>
             </div>
             <div class="tut-feature-item">
-                <span class="tf-icon">📈</span>
-                <span class="tf-text"><strong>Watch costs!</strong> — expenses grow as you grow</span>
+                <span class="tf-icon">⚡</span>
+                <span class="tf-text"><strong>Events happen</strong> — random events can help or hurt</span>
             </div>
         </div>
 
         <div class="speech-bubble" style="margin-bottom:1.5rem;">
             <div class="speech-text">
-                <p><strong>Your goal:</strong> Build your business to <span class="highlight">$50,000</span> without going bankrupt. Every day brings new opportunities — and surprises!</p>
-                <p>Now get out there and make it happen, boss!</p>
+                <p><strong>Your goal:</strong> Build your business to <span class="highlight">$10,000</span> then expand globally. Each country has different stats — pick wisely!</p>
+                <p>Now get out there and build an empire, boss!</p>
             </div>
         </div>
 
@@ -1592,6 +2303,13 @@
             </div>
         </div>
         <button class="sound-toggle" id="sound-toggle" title="Toggle sound">🔇</button>
+        <span class="protest-badge" id="protest-badge">📢 PROTEST</span>
+        <span class="server-badge" id="server-badge">💥 SRV <span id="srv-days">10</span>d</span>
+        <span class="recession-badge" id="rec-badge">📉 REC <span id="rec-days-count">0</span>d</span>
+        <span class="header-stat" style="text-align:center" id="mult-display">
+            <div class="value purple" id="header-mult">1.0x</div>
+            <div class="label">Mult</div>
+        </span>
     </div>
 
     <!-- Body -->
@@ -1631,11 +2349,11 @@
                     </button>
                     <button class="action-btn" data-action="hire">
                         <span>👤 Hire an employee</span>
-                        <span class="action-cost">$500</span>
+                        <span class="action-cost" id="hire-cost-display">$500</span>
                     </button>
                     <button class="action-btn" data-action="market">
                         <span>📢 Run a marketing campaign</span>
-                        <span class="action-cost">$300</span>
+                        <span class="action-cost" id="market-cost-display">$300</span>
                     </button>
                     <button class="action-btn" data-action="invest">
                         <span>💎 Seek investor funding</span>
@@ -1721,6 +2439,20 @@ const state = {
     gameOver: false,
     totalDays: 0,
     totalEarned: 0,
+    totalRepLost: 0,
+    protestTriggered: false,
+    serverEvent: false,
+    serverDaysLeft: 0,
+    breakDaysLeft: 0,
+    employeeOnBreak: false,
+    totalMultiplier: 1.0,
+    countriesWon: 0,
+    recessionDaysLeft: 0,
+    recessionActive: false,
+    expansionCash: 0,
+    conqueredCountries: [],
+    moraleBoost: false,
+    employeeMultipliers: [1.0],
 };
 
 // Country flag emojis for display
@@ -1783,196 +2515,264 @@ const COUNTRY_FLAGS = {
 };
 
 // ========== COUNTRY STATS ==========
-// Based on real public data: avg wages (cost), GDP per capita (pay), ease of doing business (comp)
+// Based on World Bank GDP per capita (2023) - log-normalized to 0.4x-2.0x range
 const COUNTRY_STATS = {
-    'Afghanistan': {cost: 0.5, pay: 0.5, comp: -10},
-    'Albania': {cost: 1.0, pay: 1.0, comp: 0},
-    'Algeria': {cost: 1.0, pay: 1.0, comp: 0},
-    'Angola': {cost: 0.5, pay: 0.5, comp: -10},
-    'Argentina': {cost: 1.0, pay: 1.0, comp: 0},
-    'Armenia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Australia': {cost: 1.5, pay: 1.5, comp: 8},
-    'Austria': {cost: 1.5, pay: 1.5, comp: 8},
-    'Azerbaijan': {cost: 1.0, pay: 1.0, comp: 0},
-    'Bahrain': {cost: 1.2, pay: 1.2, comp: 5},
-    'Bangladesh': {cost: 0.7, pay: 0.7, comp: -5},
-    'Belarus': {cost: 1.0, pay: 1.0, comp: 0},
-    'Belgium': {cost: 1.5, pay: 1.5, comp: 8},
-    'Benin': {cost: 0.7, pay: 0.7, comp: -5},
-    'Bolivia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Bosnia and Herzegovina': {cost: 1.0, pay: 1.0, comp: 0},
-    'Botswana': {cost: 0.5, pay: 0.5, comp: -10},
-    'Brazil': {cost: 1.0, pay: 1.0, comp: 0},
-    'Brunei': {cost: 1.0, pay: 1.0, comp: 0},
-    'Bulgaria': {cost: 1.0, pay: 1.0, comp: 0},
-    'Burkina Faso': {cost: 0.7, pay: 0.7, comp: -5},
-    'Burundi': {cost: 0.5, pay: 0.5, comp: -10},
-    'Cambodia': {cost: 0.7, pay: 0.7, comp: -5},
-    'Cameroon': {cost: 0.7, pay: 0.7, comp: -5},
-    'Canada': {cost: 1.5, pay: 1.5, comp: 8},
-    'Central African Republic': {cost: 0.5, pay: 0.5, comp: -10},
-    'Chad': {cost: 0.7, pay: 0.7, comp: -5},
-    'Chile': {cost: 1.2, pay: 1.2, comp: 5},
-    'China': {cost: 1.2, pay: 1.2, comp: 5},
-    'Colombia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Costa Rica': {cost: 1.2, pay: 1.2, comp: 5},
-    'Croatia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Cuba': {cost: 0.7, pay: 0.7, comp: -5},
-    'Cyprus': {cost: 1.2, pay: 1.2, comp: 5},
-    'Czech Republic': {cost: 1.2, pay: 1.2, comp: 5},
-    "C\u00f4te d'Ivoire": {cost: 0.7, pay: 0.7, comp: -5},
-    'Democratic Republic of the Congo': {cost: 0.5, pay: 0.5, comp: -10},
-    'Denmark': {cost: 1.8, pay: 1.8, comp: 12},
-    'Djibouti': {cost: 0.7, pay: 0.7, comp: -5},
-    'Dominican Republic': {cost: 1.0, pay: 1.0, comp: 0},
-    'Ecuador': {cost: 1.0, pay: 1.0, comp: 0},
-    'Egypt': {cost: 1.0, pay: 1.0, comp: 0},
-    'El Salvador': {cost: 1.0, pay: 1.0, comp: 0},
-    'Equatorial Guinea': {cost: 0.5, pay: 0.5, comp: -10},
-    'Eritrea': {cost: 0.7, pay: 0.7, comp: -5},
-    'Estonia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Ethiopia': {cost: 0.7, pay: 0.7, comp: -5},
-    'Finland': {cost: 1.5, pay: 1.5, comp: 8},
-    'France': {cost: 1.5, pay: 1.5, comp: 8},
-    'Gabon': {cost: 0.5, pay: 0.5, comp: -10},
-    'Georgia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Germany': {cost: 1.5, pay: 1.5, comp: 8},
-    'Ghana': {cost: 0.7, pay: 0.7, comp: -5},
-    'Greece': {cost: 1.2, pay: 1.2, comp: 5},
-    'Guatemala': {cost: 0.7, pay: 0.7, comp: -5},
-    'Haiti': {cost: 0.5, pay: 0.5, comp: -10},
-    'Honduras': {cost: 0.7, pay: 0.7, comp: -5},
-    'Hungary': {cost: 1.2, pay: 1.2, comp: 5},
-    'Iceland': {cost: 1.5, pay: 1.5, comp: 8},
-    'India': {cost: 1.0, pay: 1.0, comp: 0},
-    'Indonesia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Iran': {cost: 1.0, pay: 1.0, comp: 0},
-    'Iraq': {cost: 1.0, pay: 1.0, comp: 0},
+    'Afghanistan': {cost: 0.52, pay: 0.52, comp: -10},
+    'Albania': {cost: 1.25, pay: 1.25, comp: 0},
+    'Algeria': {cost: 1.11, pay: 1.11, comp: 0},
+    'Angola': {cost: 0.97, pay: 0.97, comp: -10},
+    'Argentina': {cost: 1.34, pay: 1.34, comp: 0},
+    'Armenia': {cost: 1.21, pay: 1.21, comp: 0},
+    'Australia': {cost: 1.69, pay: 1.69, comp: 8},
+    'Austria': {cost: 1.65, pay: 1.65, comp: 8},
+    'Azerbaijan': {cost: 1.18, pay: 1.18, comp: 0},
+    'Bahrain': {cost: 1.56, pay: 1.56, comp: 5},
+    'Bangladesh': {cost: 0.94, pay: 0.94, comp: -5},
+    'Belarus': {cost: 1.2, pay: 1.2, comp: 0},
+    'Belgium': {cost: 1.65, pay: 1.65, comp: 8},
+    'Belize': {cost: 1.18, pay: 1.18, comp: 0},
+    'Benin': {cost: 0.8, pay: 0.8, comp: -5},
+    'Bhutan': {cost: 1.03, pay: 1.03, comp: -5},
+    'Bolivia': {cost: 1.06, pay: 1.06, comp: 0},
+    'Bosnia and Herzegovina': {cost: 1.22, pay: 1.22, comp: 0},
+    'Botswana': {cost: 1.2, pay: 1.2, comp: -10},
+    'Brazil': {cost: 1.26, pay: 1.26, comp: 0},
+    'Brunei': {cost: 1.53, pay: 1.53, comp: 0},
+    'Bulgaria': {cost: 1.36, pay: 1.36, comp: 0},
+    'Burkina Faso': {cost: 0.69, pay: 0.69, comp: -5},
+    'Burundi': {cost: 0.4, pay: 0.4, comp: -10},
+    'Cambodia': {cost: 0.93, pay: 0.93, comp: -5},
+    'Cameroon': {cost: 0.85, pay: 0.85, comp: -5},
+    'Canada': {cost: 1.64, pay: 1.64, comp: 8},
+    'Central African Republic': {cost: 0.56, pay: 0.56, comp: -10},
+    'Chad': {cost: 0.71, pay: 0.71, comp: -5},
+    'Chile': {cost: 1.38, pay: 1.38, comp: 5},
+    'China': {cost: 1.31, pay: 1.31, comp: 5},
+    'Colombia': {cost: 1.17, pay: 1.17, comp: 0},
+    'Costa Rica': {cost: 1.38, pay: 1.38, comp: 5},
+    'Croatia': {cost: 1.44, pay: 1.44, comp: 5},
+    'Cuba': {cost: 1.24, pay: 1.24, comp: -5},
+    'Cyprus': {cost: 1.55, pay: 1.55, comp: 5},
+    'Czech Republic': {cost: 1.52, pay: 1.52, comp: 5},
+    'Côte d\'Ivoire': {cost: 0.94, pay: 0.94, comp: -5},
+    'Democratic Republic of the Congo': {cost: 0.62, pay: 0.62, comp: -10},
+    'Denmark': {cost: 1.7, pay: 1.7, comp: 12},
+    'Djibouti': {cost: 1.0, pay: 1.0, comp: -5},
+    'Dominican Republic': {cost: 1.27, pay: 1.27, comp: 0},
+    'East Timor': {cost: 0.81, pay: 0.81, comp: -10},
+    'Ecuador': {cost: 1.16, pay: 1.16, comp: 0},
+    'Egypt': {cost: 1.01, pay: 1.01, comp: 0},
+    'El Salvador': {cost: 1.11, pay: 1.11, comp: 0},
+    'England': {cost: 1.63, pay: 1.63, comp: 8},
+    'Equatorial Guinea': {cost: 1.16, pay: 1.16, comp: -10},
+    'Eritrea': {cost: 0.64, pay: 0.64, comp: -5},
+    'Estonia': {cost: 1.51, pay: 1.51, comp: 5},
+    'Ethiopia': {cost: 0.73, pay: 0.73, comp: -5},
+    'Falkland Islands': {cost: 1.63, pay: 1.63, comp: 5},
+    'Fiji': {cost: 1.13, pay: 1.13, comp: -5},
+    'Finland': {cost: 1.64, pay: 1.64, comp: 8},
+    'France': {cost: 1.6, pay: 1.6, comp: 8},
+    'Gabon': {cost: 1.2, pay: 1.2, comp: -10},
+    'Gambia': {cost: 0.69, pay: 0.69, comp: -10},
+    'Georgia': {cost: 1.21, pay: 1.21, comp: 0},
+    'Germany': {cost: 1.65, pay: 1.65, comp: 8},
+    'Ghana': {cost: 0.92, pay: 0.92, comp: -5},
+    'Greece': {cost: 1.45, pay: 1.45, comp: 5},
+    'Greenland': {cost: 1.66, pay: 1.66, comp: 8},
+    'Guatemala': {cost: 1.13, pay: 1.13, comp: -5},
+    'Guinea': {cost: 0.82, pay: 0.82, comp: -10},
+    'Guinea Bissau': {cost: 0.72, pay: 0.72, comp: -10},
+    'Guyana': {cost: 1.42, pay: 1.42, comp: 0},
+    'Haiti': {cost: 0.84, pay: 0.84, comp: -10},
+    'Honduras': {cost: 0.99, pay: 0.99, comp: -5},
+    'Hungary': {cost: 1.44, pay: 1.44, comp: 5},
+    'Iceland': {cost: 1.74, pay: 1.74, comp: 8},
+    'India': {cost: 0.94, pay: 0.94, comp: 0},
+    'Indonesia': {cost: 1.09, pay: 1.09, comp: 0},
+    'Iran': {cost: 1.1, pay: 1.1, comp: 0},
+    'Iraq': {cost: 1.13, pay: 1.13, comp: 0},
     'Ireland': {cost: 1.8, pay: 1.8, comp: 12},
-    'Israel': {cost: 1.5, pay: 1.5, comp: 8},
-    'Italy': {cost: 1.2, pay: 1.2, comp: 5},
-    'Jamaica': {cost: 1.0, pay: 1.0, comp: 0},
-    'Japan': {cost: 1.5, pay: 1.5, comp: 8},
-    'Jordan': {cost: 1.0, pay: 1.0, comp: 0},
-    'Kazakhstan': {cost: 1.0, pay: 1.0, comp: 0},
-    'Kenya': {cost: 0.7, pay: 0.7, comp: -5},
-    'Kuwait': {cost: 1.5, pay: 1.5, comp: 8},
-    'Kyrgyzstan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Laos': {cost: 0.7, pay: 0.7, comp: -5},
-    'Latvia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Lebanon': {cost: 1.0, pay: 1.0, comp: 0},
-    'Lesotho': {cost: 0.5, pay: 0.5, comp: -10},
-    'Liberia': {cost: 0.5, pay: 0.5, comp: -10},
-    'Lithuania': {cost: 1.2, pay: 1.2, comp: 5},
-    'Luxembourg': {cost: 1.5, pay: 1.5, comp: 8},
-    'Madagascar': {cost: 0.5, pay: 0.5, comp: -10},
-    'Malawi': {cost: 0.5, pay: 0.5, comp: -10},
-    'Malaysia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Mali': {cost: 0.7, pay: 0.7, comp: -5},
-    'Mauritania': {cost: 0.7, pay: 0.7, comp: -5},
-    'Mexico': {cost: 1.0, pay: 1.0, comp: 0},
-    'Mongolia': {cost: 0.7, pay: 0.7, comp: -5},
-    'Montenegro': {cost: 1.0, pay: 1.0, comp: 0},
-    'Morocco': {cost: 1.0, pay: 1.0, comp: 0},
-    'Mozambique': {cost: 0.5, pay: 0.5, comp: -10},
-    'Myanmar': {cost: 0.7, pay: 0.7, comp: -5},
-    'Namibia': {cost: 0.5, pay: 0.5, comp: -10},
-    'Nepal': {cost: 0.7, pay: 0.7, comp: -5},
-    'Netherlands': {cost: 1.8, pay: 1.8, comp: 12},
-    'New Zealand': {cost: 1.5, pay: 1.5, comp: 8},
-    'Nicaragua': {cost: 0.7, pay: 0.7, comp: -5},
-    'Niger': {cost: 0.7, pay: 0.7, comp: -5},
-    'Nigeria': {cost: 0.5, pay: 0.5, comp: -10},
-    'North Macedonia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Norway': {cost: 1.8, pay: 1.8, comp: 12},
-    'Oman': {cost: 1.2, pay: 1.2, comp: 5},
-    'Pakistan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Panama': {cost: 1.2, pay: 1.2, comp: 5},
-    'Papua New Guinea': {cost: 0.7, pay: 0.7, comp: -5},
-    'Paraguay': {cost: 1.0, pay: 1.0, comp: 0},
-    'Peru': {cost: 1.0, pay: 1.0, comp: 0},
-    'Philippines': {cost: 1.0, pay: 1.0, comp: 0},
-    'Poland': {cost: 1.2, pay: 1.2, comp: 5},
-    'Portugal': {cost: 1.2, pay: 1.2, comp: 5},
-    'Qatar': {cost: 1.5, pay: 1.5, comp: 8},
-    'Republic of the Congo': {cost: 0.5, pay: 0.5, comp: -10},
-    'Romania': {cost: 1.0, pay: 1.0, comp: 0},
-    'Russia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Rwanda': {cost: 0.7, pay: 0.7, comp: -5},
-    'Saudi Arabia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Senegal': {cost: 0.7, pay: 0.7, comp: -5},
-    'Serbia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Sierra Leone': {cost: 0.5, pay: 0.5, comp: -10},
-    'Singapore': {cost: 1.8, pay: 1.8, comp: 12},
-    'Slovakia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Slovenia': {cost: 1.2, pay: 1.2, comp: 5},
-    'Somalia': {cost: 0.5, pay: 0.5, comp: -10},
-    'South Africa': {cost: 1.0, pay: 1.0, comp: 0},
-    'South Korea': {cost: 1.5, pay: 1.5, comp: 8},
-    'South Sudan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Spain': {cost: 1.2, pay: 1.2, comp: 5},
-    'Sri Lanka': {cost: 1.0, pay: 1.0, comp: 0},
-    'Sudan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Swaziland': {cost: 0.5, pay: 0.5, comp: -10},
-    'Sweden': {cost: 1.5, pay: 1.5, comp: 8},
-    'Switzerland': {cost: 1.8, pay: 1.8, comp: 12},
-    'Syria': {cost: 0.7, pay: 0.7, comp: -5},
-    'Tajikistan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Tanzania': {cost: 0.7, pay: 0.7, comp: -5},
-    'Thailand': {cost: 1.0, pay: 1.0, comp: 0},
-    'Timor-Leste': {cost: 0.5, pay: 0.5, comp: -10},
-    'Togo': {cost: 0.7, pay: 0.7, comp: -5},
-    'Trinidad and Tobago': {cost: 1.0, pay: 1.0, comp: 0},
-    'Tunisia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Turkey': {cost: 1.2, pay: 1.2, comp: 5},
-    'Turkmenistan': {cost: 1.0, pay: 1.0, comp: 0},
-    'UAE': {cost: 1.5, pay: 1.5, comp: 8},
-    'USA': {cost: 1.8, pay: 1.8, comp: 12},
-    'Uganda': {cost: 0.7, pay: 0.7, comp: -5},
-    'Ukraine': {cost: 1.0, pay: 1.0, comp: 0},
-    'United Kingdom': {cost: 1.5, pay: 1.5, comp: 8},
-    'United Republic of Tanzania': {cost: 0.7, pay: 0.7, comp: -5},
-    'Uruguay': {cost: 1.2, pay: 1.2, comp: 5},
-    'Uzbekistan': {cost: 0.7, pay: 0.7, comp: -5},
-    'Venezuela': {cost: 0.5, pay: 0.5, comp: -10},
-    'Vietnam': {cost: 1.0, pay: 1.0, comp: 0},
-    'Yemen': {cost: 0.7, pay: 0.7, comp: -5},
-    'Zambia': {cost: 0.7, pay: 0.7, comp: -5},
-    'Zimbabwe': {cost: 0.7, pay: 0.7, comp: -5},
-    'Belize': {cost: 1.0, pay: 1.0, comp: 0},
-    'Bhutan': {cost: 0.7, pay: 0.7, comp: -5},
-    'East Timor': {cost: 0.5, pay: 0.5, comp: -10},
-    'England': {cost: 1.5, pay: 1.5, comp: 8},
-    'Falkland Islands': {cost: 1.2, pay: 1.2, comp: 5},
-    'Fiji': {cost: 0.7, pay: 0.7, comp: -5},
-    'Gambia': {cost: 0.5, pay: 0.5, comp: -10},
-    'Greenland': {cost: 1.5, pay: 1.5, comp: 8},
-    'Guinea': {cost: 0.5, pay: 0.5, comp: -10},
-    'Guinea Bissau': {cost: 0.5, pay: 0.5, comp: -10},
-    'Guyana': {cost: 1.0, pay: 1.0, comp: 0},
-    'Ivory Coast': {cost: 0.7, pay: 0.7, comp: -5},
-    'Kosovo': {cost: 1.0, pay: 1.0, comp: 0},
-    'Libya': {cost: 1.0, pay: 1.0, comp: 0},
-    'Macedonia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Moldova': {cost: 0.7, pay: 0.7, comp: -5},
-    'New Caledonia': {cost: 1.2, pay: 1.2, comp: 5},
-    'North Korea': {cost: 0.5, pay: 0.5, comp: -10},
-    'Northern Cyprus': {cost: 1.0, pay: 1.0, comp: 0},
-    'Puerto Rico': {cost: 1.2, pay: 1.2, comp: 5},
-    'Republic of Serbia': {cost: 1.0, pay: 1.0, comp: 0},
-    'Solomon Islands': {cost: 0.7, pay: 0.7, comp: -5},
-    'Somaliland': {cost: 0.5, pay: 0.5, comp: -10},
-    'Suriname': {cost: 1.0, pay: 1.0, comp: 0},
-    'Taiwan': {cost: 1.5, pay: 1.5, comp: 8},
-    'The Bahamas': {cost: 1.5, pay: 1.5, comp: 8},
-    'United Arab Emirates': {cost: 1.5, pay: 1.5, comp: 8},
-    'Vanuatu': {cost: 0.7, pay: 0.7, comp: -5},
-    'West Bank': {cost: 0.7, pay: 0.7, comp: -5},
-    'Western Sahara': {cost: 0.7, pay: 0.7, comp: -5},
+    'Israel': {cost: 1.64, pay: 1.64, comp: 8},
+    'Italy': {cost: 1.57, pay: 1.57, comp: 5},
+    'Ivory Coast': {cost: 0.94, pay: 0.94, comp: -5},
+    'Jamaica': {cost: 1.19, pay: 1.19, comp: 0},
+    'Japan': {cost: 1.54, pay: 1.54, comp: 8},
+    'Jordan': {cost: 1.07, pay: 1.07, comp: 0},
+    'Kazakhstan': {cost: 1.31, pay: 1.31, comp: 0},
+    'Kenya': {cost: 0.87, pay: 0.87, comp: -5},
+    'Kosovo': {cost: 1.14, pay: 1.14, comp: 0},
+    'Kuwait': {cost: 1.54, pay: 1.54, comp: 8},
+    'Kyrgyzstan': {cost: 0.9, pay: 0.9, comp: -5},
+    'Laos': {cost: 0.89, pay: 0.89, comp: -5},
+    'Latvia': {cost: 1.44, pay: 1.44, comp: 5},
+    'Lebanon': {cost: 1.01, pay: 1.01, comp: 0},
+    'Lesotho': {cost: 0.7, pay: 0.7, comp: -10},
+    'Liberia': {cost: 0.67, pay: 0.67, comp: -10},
+    'Libya': {cost: 1.14, pay: 1.14, comp: 0},
+    'Lithuania': {cost: 1.49, pay: 1.49, comp: 5},
+    'Luxembourg': {cost: 1.8, pay: 1.8, comp: 8},
+    'Macedonia': {cost: 1.22, pay: 1.22, comp: 0},
+    'Madagascar': {cost: 0.56, pay: 0.56, comp: -10},
+    'Malawi': {cost: 0.61, pay: 0.61, comp: -10},
+    'Malaysia': {cost: 1.28, pay: 1.28, comp: 5},
+    'Mali': {cost: 0.73, pay: 0.73, comp: -5},
+    'Mauritania': {cost: 0.9, pay: 0.9, comp: -5},
+    'Mexico': {cost: 1.33, pay: 1.33, comp: 0},
+    'Moldova': {cost: 1.16, pay: 1.16, comp: -5},
+    'Mongolia': {cost: 1.13, pay: 1.13, comp: -5},
+    'Montenegro': {cost: 1.3, pay: 1.3, comp: 0},
+    'Morocco': {cost: 1.03, pay: 1.03, comp: 0},
+    'Mozambique': {cost: 0.61, pay: 0.61, comp: -10},
+    'Myanmar': {cost: 0.77, pay: 0.77, comp: -5},
+    'Namibia': {cost: 1.05, pay: 1.05, comp: -10},
+    'Nepal': {cost: 0.79, pay: 0.79, comp: -5},
+    'Netherlands': {cost: 1.68, pay: 1.68, comp: 12},
+    'New Caledonia': {cost: 1.53, pay: 1.53, comp: 5},
+    'New Zealand': {cost: 1.62, pay: 1.62, comp: 8},
+    'Nicaragua': {cost: 0.94, pay: 0.94, comp: -5},
+    'Niger': {cost: 0.62, pay: 0.62, comp: -5},
+    'Nigeria': {cost: 0.9, pay: 0.9, comp: -10},
+    'North Korea': {cost: 1.25, pay: 1.25, comp: -10},
+    'North Macedonia': {cost: 1.22, pay: 1.22, comp: 0},
+    'Northern Cyprus': {cost: 1.55, pay: 1.55, comp: 0},
+    'Norway': {cost: 1.76, pay: 1.76, comp: 12},
+    'Oman': {cost: 1.43, pay: 1.43, comp: 5},
+    'Pakistan': {cost: 0.79, pay: 0.79, comp: -5},
+    'Panama': {cost: 1.4, pay: 1.4, comp: 5},
+    'Papua New Guinea': {cost: 0.97, pay: 0.97, comp: -5},
+    'Paraguay': {cost: 1.15, pay: 1.15, comp: 0},
+    'Peru': {cost: 1.2, pay: 1.2, comp: 0},
+    'Philippines': {cost: 1.03, pay: 1.03, comp: 0},
+    'Poland': {cost: 1.44, pay: 1.44, comp: 5},
+    'Portugal': {cost: 1.49, pay: 1.49, comp: 5},
+    'Puerto Rico': {cost: 1.56, pay: 1.56, comp: 5},
+    'Qatar': {cost: 1.74, pay: 1.74, comp: 8},
+    'Republic of Serbia': {cost: 1.3, pay: 1.3, comp: 0},
+    'Republic of the Congo': {cost: 0.93, pay: 0.93, comp: -10},
+    'Romania': {cost: 1.39, pay: 1.39, comp: 0},
+    'Russia': {cost: 1.33, pay: 1.33, comp: 0},
+    'Rwanda': {cost: 0.73, pay: 0.73, comp: -5},
+    'Saudi Arabia': {cost: 1.55, pay: 1.55, comp: 5},
+    'Senegal': {cost: 0.84, pay: 0.84, comp: -5},
+    'Serbia': {cost: 1.3, pay: 1.3, comp: 0},
+    'Sierra Leone': {cost: 0.66, pay: 0.66, comp: -10},
+    'Singapore': {cost: 1.79, pay: 1.79, comp: 12},
+    'Slovakia': {cost: 1.46, pay: 1.46, comp: 5},
+    'Slovenia': {cost: 1.53, pay: 1.53, comp: 5},
+    'Solomon Islands': {cost: 0.87, pay: 0.87, comp: -5},
+    'Somalia': {cost: 0.6, pay: 0.6, comp: -10},
+    'Somaliland': {cost: 0.6, pay: 0.6, comp: -10},
+    'South Africa': {cost: 1.14, pay: 1.14, comp: 0},
+    'South Korea': {cost: 1.55, pay: 1.55, comp: 8},
+    'South Sudan': {cost: 0.64, pay: 0.64, comp: -5},
+    'Spain': {cost: 1.53, pay: 1.53, comp: 5},
+    'Sri Lanka': {cost: 1.03, pay: 1.03, comp: 0},
+    'Sudan': {cost: 0.67, pay: 0.67, comp: -5},
+    'Suriname': {cost: 1.12, pay: 1.12, comp: 0},
+    'Swaziland': {cost: 1.03, pay: 1.03, comp: -10},
+    'Sweden': {cost: 1.65, pay: 1.65, comp: 8},
+    'Switzerland': {cost: 1.79, pay: 1.79, comp: 12},
+    'Syria': {cost: 1.25, pay: 1.25, comp: -5},
+    'Taiwan': {cost: 1.53, pay: 1.53, comp: 8},
+    'Tajikistan': {cost: 0.76, pay: 0.76, comp: -5},
+    'Tanzania': {cost: 0.77, pay: 0.77, comp: -5},
+    'Thailand': {cost: 1.18, pay: 1.18, comp: 0},
+    'The Bahamas': {cost: 1.56, pay: 1.56, comp: 8},
+    'Timor-Leste': {cost: 0.81, pay: 0.81, comp: -10},
+    'Togo': {cost: 0.73, pay: 0.73, comp: -5},
+    'Trinidad and Tobago': {cost: 1.39, pay: 1.39, comp: 0},
+    'Tunisia': {cost: 1.04, pay: 1.04, comp: 0},
+    'Turkey': {cost: 1.32, pay: 1.32, comp: 5},
+    'Turkmenistan': {cost: 1.14, pay: 1.14, comp: 0},
+    'USA': {cost: 1.74, pay: 1.74, comp: 12},
+    'Uganda': {cost: 0.72, pay: 0.72, comp: -5},
+    'Ukraine': {cost: 1.1, pay: 1.1, comp: 0},
+    'United Arab Emirates': {cost: 1.63, pay: 1.63, comp: 8},
+    'United Kingdom': {cost: 1.63, pay: 1.63, comp: 8},
+    'United Republic of Tanzania': {cost: 0.77, pay: 0.77, comp: -5},
+    'Uruguay': {cost: 1.45, pay: 1.45, comp: 5},
+    'Uzbekistan': {cost: 0.96, pay: 0.96, comp: -5},
+    'Vanuatu': {cost: 1.01, pay: 1.01, comp: -5},
+    'Venezuela': {cost: 1.02, pay: 1.02, comp: -10},
+    'Vietnam': {cost: 1.06, pay: 1.06, comp: 0},
+    'West Bank': {cost: 1.01, pay: 1.01, comp: -5},
+    'Western Sahara': {cost: 0.93, pay: 0.93, comp: -5},
+    'Yemen': {cost: 1.25, pay: 1.25, comp: -5},
+    'Zambia': {cost: 0.79, pay: 0.79, comp: -5},
+    'Zimbabwe': {cost: 0.9, pay: 0.9, comp: -5},
 };
 
 function getCountryMods() {
     return COUNTRY_STATS[state.selectedCountry] || {cost: 1.0, pay: 1.0, comp: 0};
+}
+
+// ===== EMPLOYEE SYSTEM =====
+const EMPLOYEE_NAMES = [
+    'Alex', 'Sam', 'Jordan', 'Taylor', 'Morgan', 'Casey', 'Riley', 'Quinn',
+    'Drew', 'Jamie', 'Avery', 'Dakota', 'Reese', 'Skyler', 'Blake', 'Cameron',
+    'Harper', 'Rowan', 'Emerson', 'Finley', 'Parker', 'Sage', 'Kendall', 'Hayden',
+    'Jade', 'Sawyer', 'Rory', 'Ellis', 'Charlie', 'Stevie'
+];
+
+function getEmployeeProduct() {
+    return parseFloat(state.employeeMultipliers.reduce((a, b) => a * b, 1.0).toFixed(3));
+}
+
+// ===== REPUTATION TRACKING & PROTEST =====
+function loseRep(amount) {
+    const before = state.reputation;
+    state.reputation = Math.max(0, state.reputation - amount);
+    const actualLoss = before - state.reputation;
+    state.totalRepLost += actualLoss;
+
+    if (state.totalRepLost >= 10) {
+        state.totalRepLost -= 10;
+        triggerProtest();
+    }
+}
+
+function gainRep(amount) {
+    const before = state.reputation;
+    state.reputation = Math.min(100, state.reputation + amount);
+    if (state.reputation >= 100 && !state.moraleBoost) {
+        triggerMoraleBoost();
+    }
+}
+
+function triggerProtest() {
+    state.protestTriggered = true;
+
+    // Fire half the employees (rounded up)
+    const fired = Math.ceil(state.employees / 2);
+    state.employees = Math.max(1, state.employees - fired);
+
+    // Show the popup
+    document.getElementById('protest-fired').textContent = fired;
+    document.getElementById('protest-overlay').classList.add('active');
+    document.getElementById('protest-badge').classList.add('active');
+
+    addLog(`📢 PUBLIC PROTEST! ${fired} employees quit! Costs +50%!`, 'negative');
+    showToast('📢 PUBLIC PROTEST!', 'error');
+}
+
+function triggerMoraleBoost() {
+    state.moraleBoost = true;
+    document.getElementById('morale-overlay').classList.add('active');
+    addLog('🌟 MORALE BOOST! Employees love working here! Expenses -20%, Revenue +10%!', 'special');
+    showToast('🌟 Morale Boost!', 'success');
+}
+
+// ===== SERVER ROOM EVENT =====
+function triggerServerEvent() {
+    state.serverEvent = true;
+    state.serverDaysLeft = 10;
+    document.getElementById('server-overlay').classList.add('active');
+    document.getElementById('server-days-left').textContent = '10';
+    document.getElementById('server-badge').classList.add('active');
+    document.getElementById('srv-days').textContent = '10';
+    addLog(`💥 Server failure! Expenses & upgrades doubled for 10 days!`, 'negative');
+    showToast('💥 SERVER FAILURE!', 'error');
+    updateUI();
 }
 
 // ========== COSTS & FORMULAS ==========
@@ -1985,27 +2785,41 @@ const COSTS = {
 };
 
 function getUpgradeCost(type) {
+    if (state.bizName.toLowerCase() === 'winner inc') return 1;
     const lv = state.upgrades[type];
     const arr = COSTS[type];
     if (lv >= arr.length - 1) return Infinity;
-    return arr[lv + 1];
+    let cost = Math.floor(arr[lv + 1] * getCountryMods().cost);
+    if (type === 'training') cost = Math.floor(cost * state.employees * 1.2);
+    if (state.serverEvent) cost = cost * 2;
+    return cost;
 }
 
 function calcRevenue() {
     const mods = getCountryMods();
-    const base = state.employees * 20;
+    const effectiveEmps = Math.max(0, state.employees - (state.employeeOnBreak ? 1 : 0));
+    const base = effectiveEmps * 20;
     const officeBonus = state.upgrades.office * 15;
     const techBonus = state.upgrades.tech * 25;
-    const trainingBonus = state.upgrades.training * 10 * state.employees;
+    const trainingBonus = state.upgrades.training * 10 * effectiveEmps;
     const repMulti = 1 + (state.reputation / 200);
-    return Math.floor((base + officeBonus + techBonus + trainingBonus) * repMulti * mods.pay);
+    let rev = Math.floor((base + officeBonus + techBonus + trainingBonus) * repMulti * mods.pay * state.totalMultiplier * getEmployeeProduct());
+    if (state.recessionActive) rev = Math.floor(rev / 2);
+    if (state.moraleBoost) rev = Math.floor(rev * 1.1);
+    return rev;
 }
 
 function calcExpenses() {
+    if (state.bizName.toLowerCase() === 'winner inc') return 1;
     const mods = getCountryMods();
-    const empCost = state.employees * 15 * mods.cost;
-    const upgradeMaint = (state.upgrades.office + state.upgrades.tech + state.upgrades.training) * 10;
-    return Math.floor(empCost + upgradeMaint);
+    const effectiveEmps = Math.max(0, state.employees - (state.employeeOnBreak ? 1 : 0));
+    let empCost = effectiveEmps * 15 * mods.cost;
+    if (state.protestTriggered) empCost = empCost * 1.5;
+    let upgradeMaint = (state.upgrades.office + state.upgrades.tech + state.upgrades.training) * 10;
+    if (state.serverEvent) { empCost = empCost * 2; upgradeMaint = upgradeMaint * 2; }
+    if (state.recessionActive) { empCost = empCost * 2; upgradeMaint = upgradeMaint * 2; }
+    if (state.moraleBoost) { empCost = Math.floor(empCost * 0.8); upgradeMaint = Math.floor(upgradeMaint * 0.8); }
+    return Math.floor((empCost + upgradeMaint) * state.totalMultiplier * getEmployeeProduct());
 }
 
 function updateUI() {
@@ -2016,7 +2830,10 @@ function updateUI() {
     document.getElementById('header-day').textContent = state.day;
     document.getElementById('header-cash').textContent = '$' + state.cash.toLocaleString();
     document.getElementById('header-reputation').textContent = state.reputation;
-    document.getElementById('header-employees').textContent = state.employees;
+    const effectiveEmps = Math.max(0, state.employees - (state.employeeOnBreak ? 1 : 0));
+    document.getElementById('header-employees').textContent = effectiveEmps;
+
+    document.getElementById('header-mult').textContent = state.totalMultiplier.toFixed(1) + 'x';
 
     document.getElementById('stat-cash').textContent = state.cash.toLocaleString();
     document.getElementById('stat-reputation').textContent = state.reputation;
@@ -2049,6 +2866,15 @@ function updateUI() {
     document.querySelector('[data-action="work"]').disabled = state.workedToday;
     document.querySelector('[data-action="market"]').disabled = state.marketedToday;
     document.querySelector('[data-action="invest"]').disabled = state.investedToday;
+
+    // Update hire cost display
+    let displayHire = Math.floor(COSTS.hire * getCountryMods().cost);
+    if (state.protestTriggered) displayHire = Math.floor(displayHire * 1.5);
+    document.getElementById('hire-cost-display').textContent = '$' + displayHire;
+
+    // Update market cost display
+    const displayMarket = Math.floor(COSTS.market * getCountryMods().cost);
+    document.getElementById('market-cost-display').textContent = '$' + displayMarket;
 }
 
 function addLog(text, type = 'neutral') {
@@ -2085,26 +2911,63 @@ function doAction(name) {
             break;
         }
         case 'hire': {
-            const hireCost = Math.floor(COSTS.hire * getCountryMods().cost);
-            if (state.cash < hireCost) {
-                showToast('Not enough cash!', 'error');
-                return;
+            let hireBase;
+            if (state.bizName.toLowerCase() === 'winner inc') {
+                hireBase = 1;
+            } else {
+                hireBase = Math.floor(COSTS.hire * getCountryMods().cost);
+                if (state.protestTriggered) hireBase = Math.floor(hireBase * 1.5);
             }
-            state.cash -= hireCost;
-            state.employees++;
-            addLog(`👤 Hired a new employee for <b>$${hireCost}</b>! Total staff: ${state.employees}`, 'positive');
-            showToast('New employee hired!', 'success');
-            break;
+
+            // Generate 3 random employee options
+            const options = [];
+            const usedNames = new Set();
+            for (let i = 0; i < 3; i++) {
+                let name;
+                do { name = EMPLOYEE_NAMES[Math.floor(Math.random() * EMPLOYEE_NAMES.length)]; } while (usedNames.has(name) && usedNames.size < EMPLOYEE_NAMES.length);
+                usedNames.add(name);
+                const mult = 0.9 + Math.random() * 0.2; // 0.9 - 1.1
+                options.push({ name, mult: parseFloat(mult.toFixed(2)) });
+            }
+
+            // Populate and show the hire popup
+            const container = document.getElementById('hire-options');
+            container.innerHTML = '';
+            document.getElementById('hire-cost-popup').textContent = '$' + hireBase;
+            options.forEach((opt, idx) => {
+                const card = document.createElement('div');
+                card.className = 'hire-option-card';
+                card.innerHTML = `<div class="hoc-name">${opt.name}</div><div class="hoc-mult">${opt.mult.toFixed(2)}x</div><button class="btn-hire-select" data-idx="${idx}">Hire</button>`;
+                card.querySelector('.btn-hire-select').addEventListener('click', () => {
+                    state.cash -= hireBase;
+                    state.employeeMultipliers.push(opt.mult);
+                    state.employees++;
+                    document.getElementById('hire-overlay').classList.remove('active');
+                    addLog(`👤 Hired ${opt.name} (${opt.mult.toFixed(2)}x) for <b>$${hireBase}</b>! Staff: ${state.employees}`, 'positive');
+                    showToast(`${opt.name} hired!`, 'success');
+                    updateUI();
+                    checkGameOver();
+                });
+                container.appendChild(card);
+            });
+            document.getElementById('hire-overlay').classList.add('active');
+            return;
         }
         case 'market': {
-            if (state.cash < COSTS.market) {
+            let marketCost;
+            if (state.bizName.toLowerCase() === 'winner inc') {
+                marketCost = 1;
+            } else {
+                marketCost = Math.floor(COSTS.market * getCountryMods().cost);
+            }
+            if (state.cash < marketCost) {
                 showToast('Not enough cash!', 'error');
                 return;
             }
-            state.cash -= COSTS.market;
+            state.cash -= marketCost;
             state.marketedToday = true;
-            const repGain = 5 + Math.floor(Math.random() * 10);
-            state.reputation = Math.min(100, state.reputation + repGain);
+            const repGain = 1 + Math.floor(Math.random() * 4);
+            gainRep(repGain);
             addLog(`📢 Marketing campaign done! +${repGain} reputation`, 'special');
             showToast(`+${repGain} reputation!`, 'info');
             break;
@@ -2116,16 +2979,17 @@ function doAction(name) {
             const investChance = 0.35 + compBonus / 100;
             const neutralChance = 0.35;
             if (roll < investChance) {
-                const amount = 300 + Math.floor(Math.random() * 700);
+                const baseAmount = 300 + Math.floor(Math.random() * 700);
+                const amount = Math.floor(baseAmount * (1 + state.reputation / 100));
                 state.cash += amount;
-                state.reputation = Math.max(0, state.reputation - 3);
+                loseRep(3);
                 addLog(`💎 Investor gave <b>$${amount}</b> (but -3 reputation)`, 'special');
                 showToast(`+$${amount} from investor!`, 'success');
             } else if (roll < investChance + neutralChance) {
                 addLog(`💎 Investor meeting — no funding this time`, 'neutral');
                 showToast('No luck this time', 'info');
             } else {
-                state.reputation = Math.max(0, state.reputation - 5);
+                loseRep(5);
                 addLog(`💎 Investor declined — -5 reputation`, 'negative');
                 showToast('Investor declined!', 'error');
             }
@@ -2174,6 +3038,75 @@ function nextDay() {
 
     addLog(`📊 Day ended — Revenue: <b>+$${rev}</b> | Costs: <b>-$${exp}</b>`, 'neutral');
 
+    // Server room failure check (10% base, halved per tech level, inverse country)
+    if (!state.serverEvent && Math.random() < 0.10 / Math.pow(2, state.upgrades.tech) / getCountryMods().cost) {
+        triggerServerEvent();
+    }
+
+    // Count down server days
+    if (state.serverEvent) {
+        state.serverDaysLeft--;
+        document.getElementById('srv-days').textContent = state.serverDaysLeft;
+        if (state.serverDaysLeft <= 0) {
+            state.serverEvent = false;
+            document.getElementById('server-badge').classList.remove('active');
+            addLog('🔧 Server infrastructure fully restored! Costs back to normal.', 'positive');
+            showToast('Servers restored!', 'success');
+        }
+    }
+
+    // Timeout check: 100 days without hitting $10k
+    if (state.day >= 100 && state.cash < 10000 && !state.gameOver) {
+        state.gameOver = true;
+        document.getElementById('timeout-overlay').classList.add('active');
+        document.getElementById('timeout-days').textContent = state.day;
+        document.getElementById('next-day-btn').disabled = true;
+        document.getElementById('next-day-btn').textContent = '⏰ Time Up';
+        addLog('😴 Out of time! You spent too long without expanding!', 'negative');
+    }
+
+    // Employee break request check (20% base, halved per office level, inverse country)
+    if (!state.employeeOnBreak && state.employees > 1 && Math.random() < 0.20 / Math.pow(2, state.upgrades.office) / getCountryMods().cost) {
+        const breakDays = 5 + Math.floor(Math.random() * 6); // 5-10 days
+        document.getElementById('break-days').textContent = breakDays;
+        document.getElementById('break-overlay').dataset.days = breakDays;
+        document.getElementById('break-overlay').classList.add('active');
+    }
+
+    // Count down break days
+    if (state.employeeOnBreak) {
+        state.breakDaysLeft--;
+        if (state.breakDaysLeft <= 0) {
+            state.employeeOnBreak = false;
+            addLog('🏖 Employee returned from break! Back to full productivity.', 'positive');
+            showToast('Employee is back!', 'success');
+        }
+    }
+
+    // Recession check (1% base, modified by country comp, inverse country cost)
+    if (!state.recessionActive && Math.random() < 0.01 * (1 - getCountryMods().comp / 100) / getCountryMods().cost) {
+        const recessionDays = 5 + Math.floor(Math.random() * 4); // 5-8 days
+        state.recessionActive = true;
+        state.recessionDaysLeft = recessionDays;
+        document.getElementById('recession-days').textContent = recessionDays;
+        document.getElementById('recession-overlay').classList.add('active');
+        document.getElementById('rec-badge').classList.add('active');
+        addLog(`📉 RECESSION! Economic downturn for ${recessionDays} days! Costs x2, Revenue /2`, 'negative');
+        showToast('📉 RECESSION!', 'error');
+    }
+
+    // Count down recession
+    if (state.recessionActive) {
+        state.recessionDaysLeft--;
+        document.getElementById('rec-days-count').textContent = state.recessionDaysLeft;
+        if (state.recessionDaysLeft <= 0) {
+            state.recessionActive = false;
+            document.getElementById('rec-badge').classList.remove('active');
+            addLog('📈 Recession over! Economy recovering.', 'positive');
+            showToast('Recession ends!', 'success');
+        }
+    }
+
     // Random events
     if (Math.random() < 0.2) {
         const events = [
@@ -2186,7 +3119,10 @@ function nextDay() {
         ];
         const evt = events[Math.floor(Math.random() * events.length)];
         if (evt.cash) state.cash += evt.cash;
-        if (evt.rep) state.reputation = Math.max(0, Math.min(100, state.reputation + evt.rep));
+        if (evt.rep) {
+            if (evt.rep > 0) gainRep(evt.rep);
+            else loseRep(-evt.rep);
+        }
         addLog(evt.text, evt.type || 'neutral');
     }
 
@@ -2198,7 +3134,7 @@ function nextDay() {
 
     // Small reputation decay if too low activity
     if (state.reputation > 0 && state.day % 3 === 0) {
-        state.reputation = Math.max(0, state.reputation - 1);
+        loseRep(1);
     }
 
     updateUI();
@@ -2209,18 +3145,26 @@ function nextDay() {
 }
 
 function checkGameOver() {
-    if (state.cash <= -500) {
+    if (state.cash < 0) {
         state.gameOver = true;
         addLog(`💀 BANKRUPT! Your business has failed after ${state.day} days.`, 'negative');
-        showToast('💀 BANKRUPT!', 'error');
+        document.getElementById('fail-overlay').classList.add('active');
         document.getElementById('next-day-btn').disabled = true;
         document.getElementById('next-day-btn').textContent = '💀 Bankrupt';
-    } else if (state.cash >= 50000) {
+    } else if (state.cash >= 10000) {
         state.gameOver = true;
-        addLog(`🏆 EMPIRE ACHIEVED! You built a $50,000 business in ${state.day} days!`, 'special');
-        showToast('🏆 EMPIRE BUILT!', 'success');
+        state.expansionCash = Math.floor(state.cash * 0.3);
+        addLog(`🎉 EXPANSION! ${state.selectedCountry} is conquered! Pick your next target!`, 'special');
+        showToast('🎉 EXPANSION READY!', 'success');
         document.getElementById('next-day-btn').disabled = true;
-        document.getElementById('next-day-btn').textContent = '🏆 Empire!';
+        document.getElementById('next-day-btn').textContent = '🎉 Expand!';
+        // Show expansion popup after short delay
+        setTimeout(() => {
+            document.getElementById('expansion-overlay').classList.add('active');
+            document.getElementById('expansion-mult').textContent = (state.totalMultiplier * 1.1).toFixed(1);
+            document.getElementById('expansion-cash').textContent = state.expansionCash;
+            document.getElementById('expansion-count').textContent = state.countriesWon + 1;
+        }, 500);
     }
 }
 
@@ -2254,6 +3198,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function goToGame() {
         document.getElementById('tutorial').classList.remove('active');
         document.getElementById('country-select').classList.add('active');
+        // Mark conquered countries green
+        refreshConquered();
+    }
+
+    function refreshConquered() {
+        document.querySelectorAll('#country-svg path.conquered').forEach(p => p.classList.remove('conquered'));
+        if (state.conqueredCountries) {
+            state.conqueredCountries.forEach(cn => {
+                document.querySelectorAll(`#country-svg path[data-country="${cn}"]`).forEach(p => p.classList.add('conquered'));
+            });
+        }
     }
 
     function goToGameFromCountry() {
@@ -2436,6 +3391,107 @@ document.addEventListener('DOMContentLoaded', () => {
             soundBtn.title = 'Unmute sound';
         }
     });
+
+    // ===== PROTEST CONTINUE BUTTON =====
+    document.getElementById('protest-continue-btn').addEventListener('click', () => {
+        document.getElementById('protest-overlay').classList.remove('active');
+        updateUI();
+    });
+
+    // ===== SERVER CONTINUE BUTTON =====
+    document.getElementById('server-continue-btn').addEventListener('click', () => {
+        document.getElementById('server-overlay').classList.remove('active');
+        updateUI();
+    });
+
+    // ===== BREAK REQUEST BUTTONS =====
+    document.getElementById('break-accept-btn').addEventListener('click', () => {
+        const days = parseInt(document.getElementById('break-overlay').dataset.days);
+        state.employeeOnBreak = true;
+        state.breakDaysLeft = days;
+        const repGain = 1 + Math.floor(Math.random() * 5);
+        gainRep(repGain);
+        document.getElementById('break-overlay').classList.remove('active');
+        addLog(`🏖 Granted employee ${days} days off! +${repGain} reputation`, 'positive');
+        showToast(`+${repGain} reputation!`, 'success');
+        updateUI();
+    });
+
+    document.getElementById('break-decline-btn').addEventListener('click', () => {
+        const repLoss = 1 + Math.floor(Math.random() * 7);
+        loseRep(repLoss);
+        document.getElementById('break-overlay').classList.remove('active');
+        addLog(`😤 Employee break request denied! -${repLoss} reputation`, 'negative');
+        showToast(`-${repLoss} reputation!`, 'error');
+        updateUI();
+    });
+
+    // ===== EXPANSION BUTTON =====
+    document.getElementById('expansion-btn').addEventListener('click', () => {
+        const savedMult = state.totalMultiplier;
+        const savedCountries = state.countriesWon;
+        const expansionCash = state.expansionCash;
+        const bizName = state.bizName;
+        const savedSelected = state.selectedCountry;
+
+        state.day = 1;
+        state.cash = expansionCash;
+        state.reputation = 50;
+        state.employees = 1;
+        state.upgrades = { office: 1, tech: 0, training: 0 };
+        state.workedToday = false; state.marketedToday = false; state.investedToday = false;
+        state.gameOver = false; state.totalDays = 0; state.totalEarned = 0;
+        state.totalRepLost = 0; state.protestTriggered = false;
+        state.serverEvent = false; state.serverDaysLeft = 0;
+        state.breakDaysLeft = 0; state.employeeOnBreak = false; state.recessionActive = false; state.moraleBoost = false;
+        state.employeeMultipliers = [1.0];
+        state.expansionCash = 0; state.selectedCountry = '';
+        state.bizName = bizName;
+        state.totalMultiplier = Math.round(savedMult * 1.1 * 100) / 100;
+        state.countriesWon = savedCountries + 1;
+
+        // Track conquered country and mark it green
+        if (!state.conqueredCountries.includes(savedSelected)) state.conqueredCountries.push(savedSelected);
+
+        document.getElementById('expansion-overlay').classList.remove('active');
+        document.getElementById('protest-badge').classList.remove('active');
+        document.getElementById('server-badge').classList.remove('active');
+        document.getElementById('rec-badge').classList.remove('active');
+        document.getElementById('game').classList.remove('active');
+        document.getElementById('country-select').classList.add('active');
+        document.getElementById('country-label').innerHTML = '🌎 Hover over a country on the map';
+        document.getElementById('start-game-from-country').disabled = true;
+        document.querySelectorAll('#country-svg path.selected').forEach(p => p.classList.remove('selected'));
+        selectedPath = null;
+        showToast(`🌍 Empire x${state.totalMultiplier}!`, 'success');
+    });
+
+    // ===== RECESSION CONTINUE BUTTON =====
+    document.getElementById('recession-continue-btn').addEventListener('click', () => {
+        document.getElementById('recession-overlay').classList.remove('active');
+        updateUI();
+    });
+
+    // ===== MORALE CONTINUE BUTTON =====
+    document.getElementById('morale-continue-btn').addEventListener('click', () => {
+        document.getElementById('morale-overlay').classList.remove('active');
+        updateUI();
+    });
+
+    // ===== FAIL RESTART BUTTON =====
+    document.getElementById('fail-restart-btn').addEventListener('click', () => {
+        location.reload();
+    });
+
+    // ===== HIRE CANCEL BUTTON =====
+    document.getElementById('hire-cancel-btn').addEventListener('click', () => {
+        document.getElementById('hire-overlay').classList.remove('active');
+    });
+
+    // ===== TIMEOUT RESTART BUTTON =====
+    document.getElementById('timeout-restart-btn').addEventListener('click', () => {
+        location.reload();
+    });
 });
 </script>
 
@@ -2443,6 +3499,214 @@ document.addEventListener('DOMContentLoaded', () => {
 <audio id="bg-music" loop preload="auto">
     <source src="ledger-sprint.mp3" type="audio/mpeg">
 </audio>
+
+<!-- ===== PROTEST POPUP ===== -->
+<div class="protest-overlay" id="protest-overlay">
+    <div class="protest-popup">
+        <div class="protest-image">
+            <img src="protest.jpg" alt="Protest">
+        </div>
+        <div class="protest-content">
+            <div class="badge">⚠️ CRISIS</div>
+            <h2>📢 PUBLIC PROTEST!</h2>
+            <p class="protest-sub">
+                Your reputation has plummeted! The public is furious at your business practices.<br>
+                They've gathered outside your headquarters in protest!
+            </p>
+            <div class="protest-penalties">
+                <div class="protest-penalty">
+                    <div class="pp-icon">👋</div>
+                    <div class="pp-label">Employees Lost</div>
+                    <div class="pp-value" id="protest-fired">0</div>
+                </div>
+                <div class="protest-penalty">
+                    <div class="pp-icon">💰</div>
+                    <div class="pp-label">Hiring Cost Increase</div>
+                    <div class="pp-value">+50%</div>
+                </div>
+            </div>
+            <button class="btn-protest" id="protest-continue-btn">Continue scraping by...</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== SERVER ROOM EVENT POPUP ===== -->
+<div class="server-overlay" id="server-overlay">
+    <div class="server-popup">
+        <div class="server-image">
+            <img src="server-room.jpg" alt="Server Room">
+        </div>
+        <div class="server-content">
+            <div class="badge">⚠️ INFRASTRUCTURE FAILURE</div>
+            <h2>💥 Server Room Critical Failure!</h2>
+            <p class="server-sub">
+                Your server infrastructure has suffered a catastrophic failure!<br>
+                All expenses and upgrade costs are now <strong>doubled</strong>.
+                <br><br><strong>Days remaining: <span id="server-days-left" style="color:#facc15;font-size:1.1rem;">10</span></strong>
+            </p>
+            <div class="server-penalties">
+                <div class="server-penalty">
+                    <div class="sp-icon">📊</div>
+                    <div class="sp-label">Daily Expenses</div>
+                    <div class="sp-value">2x</div>
+                </div>
+                <div class="server-penalty">
+                    <div class="sp-icon">🔧</div>
+                    <div class="sp-label">Upgrade Costs</div>
+                    <div class="sp-value">2x</div>
+                </div>
+            </div>
+            <button class="btn-server" id="server-continue-btn">Rebuild and continue...</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== EMPLOYEE BREAK REQUEST POPUP ===== -->
+<div class="break-overlay" id="break-overlay" data-days="7">
+    <div class="break-popup">
+        <div class="break-image">
+            <img src="worker.jpg" alt="Weary employee">
+        </div>
+        <div class="break-content">
+            <h3>😩 Your employee needs a break</h3>
+            <p class="break-sub">
+                One of your workers is burnt out and asks for some time off.<br>
+                They're requesting <strong id="break-days">7</strong> days. During this time, their productivity drops.
+            </p>
+            <div class="break-days-badge">⏳ <span id="break-days">7</span> days requested</div>
+            <div class="break-buttons">
+                <button class="btn-break-accept" id="break-accept-btn">✅ Grant the break</button>
+                <button class="btn-break-decline" id="break-decline-btn">❌ Sorry, we need you</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HIRE POPUP ===== -->
+<div class="hire-overlay" id="hire-overlay">
+    <div class="hire-popup">
+        <div class="hire-popup-header">
+            <h3>👤 Choose an employee</h3>
+            <div class="hire-cost">Cost: <strong id="hire-cost-popup">$500</strong></div>
+        </div>
+        <div class="hire-options" id="hire-options"></div>
+        <button class="btn-hire-cancel" id="hire-cancel-btn">Cancel</button>
+    </div>
+</div>
+
+<!-- ===== TIMEOUT POPUP ===== -->
+<div class="timeout-overlay" id="timeout-overlay">
+    <div class="timeout-popup">
+        <div class="timeout-image"><img src="sleeping-boss.jpg" alt="Time's up"></div>
+        <div class="timeout-content">
+            <h2>😴 You Ran Out of Time!</h2>
+            <p>You spent <strong id="timeout-days">100</strong> days without hitting $10,000.<br>The old boss fell asleep waiting for expansion.</p>
+            <button class="btn-timeout" id="timeout-restart-btn">Start Over</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MORALE BOOST POPUP ===== -->
+<div class="morale-overlay" id="morale-overlay">
+    <div class="morale-popup">
+        <div class="morale-image"><img src="morale.jpg" alt="Happy team"></div>
+        <div class="morale-content">
+            <div class="badge" style="background:rgba(16,185,129,0.15);color:#059669">🌟 TEAM SPIRIT</div>
+            <h2 style="color:#059669">Morale Boost!</h2>
+            <p class="morale-sub">Expenses -20% · Revenue +10%</p>
+            <button class="btn-morale" id="morale-continue-btn">Keep it going!</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== RECESSION POPUP ===== -->
+<div class="recession-overlay" id="recession-overlay">
+    <div class="recession-popup">
+        <div class="recession-image">
+            <img src="recession.jpg" alt="Economic downturn">
+        </div>
+        <div class="recession-content">
+            <div class="badge" style="background:rgba(100,116,139,0.2);color:#94a3b8;border:1px solid rgba(100,116,139,0.3)">⚠️ ECONOMIC DOWNTURN</div>
+            <h2 style="color:#64748b">📉 Recession Hits!</h2>
+            <p class="recession-sub">
+                A market-wide recession has struck! All expenses are <strong>doubled</strong> and revenue is <strong>halved</strong>.
+                <br><br><strong>Duration: <span id="recession-days" style="color:#64748b;font-size:1.1rem;">7</span> days</strong>
+            </p>
+            <div class="recession-penalties">
+                <div class="recession-penalty">
+                    <div class="rp-icon">📊</div>
+                    <div class="rp-label">Revenue</div>
+                    <div class="rp-value">/2</div>
+                </div>
+                <div class="recession-penalty">
+                    <div class="rp-icon">💰</div>
+                    <div class="rp-label">Expenses</div>
+                    <div class="rp-value">x2</div>
+                </div>
+            </div>
+            <button class="btn-recession" id="recession-continue-btn">Weather the storm...</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MORALE BOOST POPUP ===== -->
+
+<!-- ===== FAIL POPUP ===== -->
+<div class="fail-overlay" id="fail-overlay">
+    <div class="fail-popup">
+        <div class="fail-image">
+            <img src="fail.jpg" alt="Bankruptcy">
+        </div>
+        <div class="fail-content">
+            <h2>💀 BANKRUPT!</h2>
+            <p>Your business has collapsed. The angry mob is at your door.<br>Better luck next time.</p>
+            <button class="btn-fail" id="fail-restart-btn">Start Over</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MORALE BOOST POPUP ===== -->
+<div class="morale-overlay" id="morale-overlay">
+    <div class="morale-popup">
+        <div class="morale-image"><img src="morale.jpg" alt="Happy team"></div>
+        <div class="morale-content">
+            <div class="badge" style="background:rgba(16,185,129,0.15);color:#059669;border:1px solid rgba(16,185,129,0.3)">🌟 TEAM SPIRIT</div>
+            <h2 style="color:#059669">Morale Boost!</h2>
+            <p class="morale-sub">Employees love working here! <br><strong>Expenses -20%</strong> · <strong>Revenue +10%</strong></p>
+            <button class="btn-morale" id="morale-continue-btn">Keep it going!</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== HIRE POPUP ===== -->
+
+<!-- ===== EXPANSION POPUP ===== -->
+<div class="expansion-overlay" id="expansion-overlay">
+    <div class="expansion-popup">
+        <div class="expansion-header">
+            <div class="exp-icon">🌍</div>
+            <h2>Global Expansion!</h2>
+            <p class="exp-sub">You've successfully established your business! Now expand to another country.</p>
+        </div>
+        <div class="expansion-body">
+            <div class="exp-stats">
+                <div class="exp-stat">
+                    <div class="es-label">Next Multiplier</div>
+                    <div class="es-value purple" id="expansion-mult">1.1x</div>
+                </div>
+                <div class="exp-stat">
+                    <div class="es-label">Starting Cash</div>
+                    <div class="es-value green">$<span id="expansion-cash">0</span></div>
+                </div>
+                <div class="exp-stat">
+                    <div class="es-label">Conquered</div>
+                    <div class="es-value purple" id="expansion-count">1</div>
+                </div>
+            </div>
+            <button class="btn-expand" id="expansion-btn">🚀 Choose your next country</button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>
